@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Solar System</title>
+    <style>
+        :root {
+            --bg: #030712;
+            --card-bg: rgba(15, 23, 42, 0.65);
+            --card-border: rgba(255, 255, 255, 0.08);
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --accent: #38bdf8;
+            --accent-gold: #facc15;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            background-color: var(--bg);
+            background-image: 
+                linear-gradient(rgba(11, 13, 23, 0.75), rgba(11, 13, 23, 0.85)),
+                url("https://images.unsplash.com/photo-1462331940025-496dfbfc7564?auto=format&fit=crop&w=1920&q=80");
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            color: var(--text-main);
+            line-height: 1.6;
+        }
+
+        /* Navigation */
+        header {
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 18px 8%;
+            background: rgba(3, 7, 18, 0.85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--card-border);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 800;
+            letter-spacing: 1.5px;
+        }
+
+        .logo span {
+            color: var(--accent-gold);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 24px;
+        }
+
+        nav a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            letter-spacing: 0.5px;
+            transition: color 0.2s ease;
+        }
+
+        nav a:hover {
+            color: yellow;
+        }
+
+        main {
+            display: block;
+            text-align: center;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        h1 {
+            margin: 30px;
+            font-size: 50px;
+            font-weight: bold;
+            background: linear-gradient(
+                90deg,
+                #ff7b00,
+                #ffd700,
+                #ffffff,
+                #ffd700,
+                #ff7b00
+            );
+            background-size: 300%;
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            text-shadow: 0 0 20px rgba(255, 170, 0, 0.5);
+            animation: glow 2s linear infinite;
+        }
+
+        @keyframes glow {
+            from {
+                text-shadow: 0 0 10px orange;
+            }
+            to {
+                text-shadow: 0 0 30px gold;
+            }
+        }
+
+        .container1 {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 10px;
+            padding: 25px;
+            margin-bottom: 25px;
+            text-align: left;
+        }
+
+        .container1 h2 {
+            font-size: 26px;
+            color: var(--accent-gold);
+            margin-bottom: 10px;
+        }
+
+        .container1 p {
+            font-size: 16px;
+            color: var(--text-main);
+        }
+
+        .cot1 {
+                width: 200px;
+                height: 200px;
+                border-radius: 50%;
+                background-color: #ffcc00;
+                box-shadow: 
+                    inset 20px -20px 60px #ff6600,
+                    inset -10px 10px 30px #ffffff,
+                    0 0 40px #ff9900,
+                    0 0 40px #ff3300;
+                justify-self: center;
+                margin-bottom: 20px;
+                transition: transform 2s cubic-bezier(0.25, 1, 0.5, 1);
+            }
+
+            .cot2 {
+                width: 150px;
+                height: 150px;
+                margin-bottom: 40px;
+                background-color: #888888;
+                border-radius: 50%;
+                justify-self: center;
+                box-shadow: 
+                    inset -20px -20px 50px #000000,
+                    inset 10px 10px 30px #ffffff40,
+                    inset 30px -10px 0px #66666630,
+                    inset -40px 30px 0px #55555540;
+                transition: transform 2s cubic-bezier(0.25, 1, 0.5, 1);
+            }
+
+            .cot3 {
+                width: 170px;
+                height: 170px;
+                background-color: #e3bb76;
+                border-radius: 50%;
+                justify-self: center;
+                box-shadow: 
+                    inset -25px -25px 60px #4a2f0f,
+                    inset 15px 15px 40px #ffffff50,
+                    inset 40px -20px 0px #c69c5420,
+                    inset -50px 10px 0px #a67c3b20,
+                    0 0 25px rgba(227, 187, 118, 0.4);
+                margin-bottom: 40px;
+                transition: transform 2s cubic-bezier(0.25, 1, 0.5, 1);
+            }
+
+            .cot4 {
+                width: 180px;
+                height: 180px;
+                border-radius: 50%;
+                background-color: #2b82c9;
+                justify-self: center;
+                box-shadow: 
+                    inset -30px -30px 60px #051c30,
+                    inset 15px 15px 40px #ffffff60,
+                    inset 35px -10px 0px #3ea35330,
+                    inset -50px 20px 0px #2e8b5740,
+                    inset -10px -40px 10px #ffffff50,
+                    0 0 20px rgba(43, 130, 201, 0.3);
+                margin-bottom: 40px;
+                transition: transform 2s cubic-bezier(0.25, 1, 0.5, 1);
+            }
+
+            .cot5 {
+    width: 160px;
+    height: 160px;
+    border-radius: 50%;
+    background-color: #c1440e; /* Mars base rusty red-orange */
+    justify-self: center;
+    margin-bottom: 40px;
+    box-shadow: 
+        /* 1. Dark shadow on bottom-right (3D sphere effect) */
+        inset -25px -25px 50px #1a0500,
+        /* 2. Soft sunlight highlight on top-left */
+        inset 15px 15px 35px rgba(255, 200, 150, 0.5),
+        /* 3. Darker surface patches/craters */
+        inset 30px -10px 0px rgba(60, 15, 0, 0.35),
+        inset -40px 20px 0px rgba(80, 20, 0, 0.4),
+        /* 4. Ice cap / lighter polar detail */
+        inset 5px -35px 12px rgba(255, 255, 255, 0.4),
+        /* 5. Subtle dusty reddish atmospheric glow */
+        0 0 20px rgba(193, 68, 14, 0.4);
+    transition: transform 2s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+            /* Update hover selector to include cot6 through cot9 */
+.nota:hover .cot1,
+.nota:hover .cot2,
+.nota:hover .cot3,
+.nota:hover .cot4,
+.nota:hover .cot5,
+.nota:hover .cot6,
+.nota:hover .cot7,
+.nota:hover .cot8,
+.nota:hover .cot9 {
+    transform: scale(1.15) rotate(360deg);
+}
+
+/* Jupiter */
+.cot6 {
+    width: 220px;
+    height: 220px;
+    border-radius: 50%;
+    background-color: #d8ca9d;
+    justify-self: center;
+    margin-bottom: 20px;
+    box-shadow: 
+        inset -35px -35px 70px #2a1a08,
+        inset 20px 20px 40px rgba(255, 255, 255, 0.4),
+        /* Gas bands (horizontal layers) */
+        inset 0 40px 0px rgba(180, 100, 50, 0.35),
+        inset 0 -40px 0px rgba(140, 70, 30, 0.4),
+        inset 0 80px 0px rgba(210, 150, 90, 0.3),
+        inset 0 -80px 0px rgba(100, 50, 20, 0.35),
+        /* Great Red Spot hint */
+        inset -40px -20px 15px rgba(180, 50, 30, 0.6),
+        0 0 25px rgba(216, 202, 157, 0.3);
+    transition: transform 2s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+/* Saturn */
+.cot7 {
+    width: 190px;
+    height: 190px;
+    border-radius: 50%;
+    background-color: #ead6b0;
+    justify-self: center;
+    margin-bottom: 30px;
+    box-shadow: 
+        inset -30px -30px 60px #2b2210,
+        inset 15px 15px 40px rgba(255, 255, 255, 0.5),
+        /* Pale atmospheric cloud bands */
+        inset 0 30px 0px rgba(195, 160, 105, 0.3),
+        inset 0 -30px 0px rgba(165, 130, 75, 0.35),
+        /* Ring Shadow cast onto planet */
+        inset 0 5px 12px rgba(0, 0, 0, 0.7),
+        0 0 20px rgba(234, 214, 176, 0.3);
+    transition: transform 2s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+/* Uranus */
+.cot8 {
+    width: 175px;
+    height: 175px;
+    border-radius: 50%;
+    background-color: #7de3e8;
+    justify-self: center;
+    margin-bottom: 35px;
+    box-shadow: 
+        inset -30px -30px 60px #0b3d42,
+        inset 15px 15px 40px rgba(255, 255, 255, 0.6),
+        /* Smooth pale cyan icy gradient layers */
+        inset 40px -20px 20px rgba(165, 243, 247, 0.3),
+        inset -40px 20px 25px rgba(35, 140, 150, 0.4),
+        0 0 30px rgba(125, 227, 232, 0.45);
+    transition: transform 2s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+/* Neptune */
+.cot9 {
+    width: 170px;
+    height: 170px;
+    border-radius: 50%;
+    background-color: #274687;
+    justify-self: center;
+    margin-bottom: 40px;
+    box-shadow: 
+        inset -30px -30px 60px #040c21,
+        inset 15px 15px 35px rgba(255, 255, 255, 0.5),
+        /* Deep blue surface features & storm bands */
+        inset 35px -15px 0px rgba(20, 30, 90, 0.4),
+        inset -45px 15px 10px rgba(65, 120, 225, 0.4),
+        /* Great Dark Spot detail */
+        inset -20px 10px 12px rgba(5, 10, 45, 0.8),
+        0 0 25px rgba(39, 70, 135, 0.5);
+    transition: transform 2s cubic-bezier(0.25, 1, 0.5, 1);
+}
+    </style>
+</head>
+<body>
+    <header>
+        <div class="logo">X<span>star</span></div>
+        <nav>
+            <ul>
+                <li><a href="new.html">Home</a></li>
+                <li><a href="jantarmantar.html">About</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <h1>SOLAR SYSTEM IN DETAIL</h1>
+
+        <!-- The Sun -->
+        <div class="container1">
+            <div class="cot1"></div>
+            <h2>The Sun</h2>
+            <p>
+                The Sun is the star at the center of our Solar System and the largest object within it.
+                It formed about <strong>4.6 billion years ago</strong> from a giant cloud of gas and dust.
+                The Sun is made mostly of <strong>hydrogen (about 74%)</strong> and <strong>helium (about 24%)</strong>. 
+                Deep inside its core, a process called <strong>nuclear fusion</strong> converts hydrogen into helium, releasing an enormous
+                amount of energy in the form of light and heat. This energy travels through space and reaches Earth in about 
+                <strong>8 minutes and 20 seconds</strong>, making life on our planet possible. The Sun has a diameter of approximately
+                <strong>1.39 million kilometres</strong>, which means more than <strong>one million Earths</strong> could fit inside it.
+                The Sun's powerful gravitational force holds the entire Solar System together, keeping all eight planets, dwarf planets, 
+                asteroids, and comets in their orbits.
+            </p>
+        </div>
+
+        <!-- Mercury -->
+        <div class="container1">
+            <div class="cot2"></div>
+            <h2>Mercury</h2>
+            <p>
+                Mercury is the smallest planet in our solar system and the closest one to the Sun. 
+                Because it is so close to the Sun, its day side gets extremely hot, while its night side becomes freezing cold. 
+                Mercury has a rocky surface full of craters, very similar to our Moon, and it does not have an atmosphere to trap heat or protect it from space rocks.
+            </p>
+        </div>
+
+        <!-- Venus -->
+        <div class="container1">
+            <div class="cot3"></div>
+            <h2>Venus</h2>
+            <p>
+                Venus is the second planet from the Sun and is often called Earth's twin because of its similar size and structure. 
+                However, Venus is the hottest planet in the solar system because of its thick atmosphere made mostly of carbon dioxide, which traps heat like a giant blanket. 
+                It is also unique because it rotates in the opposite direction compared to most other planets.
+            </p>
+        </div>
+
+        <!-- Earth -->
+        <div class="container1">
+            <div class="cot4"></div>
+            <h2>Earth</h2>
+            <p>
+                Earth is the third planet from the Sun and the only place in the universe known to harbor life. 
+                About 71 percent of Earth's surface is covered with ocean water, which supports millions of species. 
+                Its perfect distance from the Sun provides the right temperatures, liquid water, and a protective atmosphere rich in oxygen to sustain human, animal, and plant life.
+            </p>
+        </div>
+
+        <!-- Mars -->
+        <div class="container1">
+            <div class="cot5"></div>
+            <h2>Mars</h2>
+            <p>
+                Mars is the fourth planet from the Sun and is known as the Red Planet because of the iron oxide or rust on its surface. 
+                It is a cold and dusty desert world with a very thin atmosphere. 
+                Scientists are very interested in Mars because evidence shows it had liquid water billions of years ago, making it a key candidate for past life exploration.
+            </p>
+        </div>
+
+        <!-- Jupiter -->
+        <div class="container1">
+            <div class="cot6"></div>
+            <h2>Jupiter</h2>
+            <p>
+                Jupiter is the fifth planet from the Sun and by far the largest planet in the solar system. 
+                It is a giant gas planet made mostly of hydrogen and helium, without a solid surface. 
+                Jupiter is famous for its colorful cloud bands and the Great Red Spot, which is a giant storm that has been raging for hundreds of years.
+            </p>
+        </div>
+
+        <!-- Saturn -->
+        <div class="container1">
+            <div class="cot7"></div>
+            <h2>Saturn</h2>
+            <p>
+                Saturn is the sixth planet from the Sun and the second largest planet in our solar system. 
+                It is best known for its bright and complex ring system made of billions of pieces of ice and rock. 
+                Like Jupiter, Saturn is a gas giant and is light enough that it could theoretically float on water if there were an ocean big enough.
+            </p>
+        </div>
+
+        <!-- Uranus -->
+        <div class="container1">
+            <div class="cot8"></div>
+            <h2>Uranus</h2>
+            <p>
+                Uranus is the seventh planet from the Sun and is classified as an ice giant due to its icy atmosphere of water, ammonia, and methane. 
+                It has a unique blue-green color caused by methane gas absorbing red light. 
+                Uranus is also special because it rotates on its side, making its season changes very extreme compared to other planets.
+            </p>
+        </div>
+
+        <!-- Neptune -->
+        <div class="container1">
+            <div class="cot9"></div>
+            <h2>Neptune</h2>
+            <p>
+                Neptune is the eighth and farthest known planet from the Sun in our solar system. 
+                It is a cold, dark, and icy world with a deep blue appearance caused by methane gas. 
+                Neptune is known for having the strongest winds in the solar system, which can reach supersonic speeds as storms blow across its surface.
+            </p>
+        </div>
+    </main>
+</body>
+</html>

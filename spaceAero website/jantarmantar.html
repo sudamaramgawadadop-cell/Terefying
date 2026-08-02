@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Xstar - Space Science Project</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        /* Galaxy Background with Overlay for clear readability */
+        body {
+            background-image: 
+                linear-gradient(rgba(11, 13, 23, 0.75), rgba(11, 13, 23, 0.85)),
+                url("https://images.unsplash.com/photo-1462331940025-496dfbfc7564?auto=format&fit=crop&w=1920&q=80");
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            background-repeat: no-repeat;
+            color: #ffffff;
+            line-height: 1.8;
+            padding-bottom: 50px;
+            min-height: 100vh;
+        }
+
+        header {
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 18px 8%;
+            background: rgba(3, 7, 18, 0.85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--card-border);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 800;
+            letter-spacing: 1.5px;
+        }
+
+        .logo span {
+            color: yellow;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 24px;
+        }
+
+        nav a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            letter-spacing: 0.5px;
+            transition: color 0.2s ease;
+        }
+
+        nav a:hover {
+            color: yellow;
+        }
+
+        /* Center Layout Settings */
+        main {
+            max-width: 850px;
+            margin: 40px auto 0 auto;
+            padding: 0 20px;
+            text-align: center;
+        }
+
+        h1 {
+            color: #00f2fe;
+            font-size: 2.2rem;
+            margin-bottom: 24px;
+            text-shadow: 0 0 10px rgba(0, 242, 254, 0.5);
+        }
+
+        /* Center Typed Text */
+        .text-box {
+            text-align: center;
+        }
+
+        #typing-text {
+            font-size: 1.15rem;
+            color: #f1f5f9;
+            white-space: pre-wrap;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.8);
+        }
+
+        .cursor {
+            display: inline-block;
+            width: 8px;
+            height: 1.2rem;
+            background-color: #ffd43b;
+            margin-left: 3px;
+            vertical-align: middle;
+            animation: blink 0.4s infinite;
+        }
+
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="logo">X<span>star</span></div>
+    <nav>
+        <ul>
+            <li><a href="new.html">Home</a></li>
+            <li><a href="jantarmantar.html">About</a></li>
+        </ul>
+    </nav>
+</header>
+
+<main>
+    <h1>About Xstar Space</h1>
+
+    <!-- Centered text output area -->
+    <div class="text-box">
+        <span id="typing-text"></span><span class="cursor"></span>
+    </div>
+</main>
+
+<script>
+    // Casual student-style text
+    const myStory = `Hey everyone! Welcome to Xstar
+
+I built this website because I've always been super fascinated by space, stars, and big cosmic mysteries ever since I was kid. Science textbooks at school can sometimes get boring with just big definitions, so I wanted to create a fun place where anyone can easily learn about space stuff without getting confused!
+
+What you can check out on Xstar:
+- Cool facts about our Solar System and planets
+- How Black Holes actually work (my favorite topic!)
+- Amazing images of Nebulae, Stars, and Galaxies
+- Fun stuff about Astronauts and how rockets launch into space
+
+My main goal with this page is to share cool astronomy facts with students and science lovers. Science is way more fun when you can actually visualize what's happening out there in the dark universe!
+
+Thanks for visiting my project! Keep learning and keep exploring. The Universe is huge and full of secrets waiting for us to discover!`;
+
+    let i = 0;
+    const speed = 110; // Typing speed in milliseconds
+
+    function typeWriter() {
+        if (i < myStory.length) {
+            document.getElementById("typing-text").textContent += myStory.charAt(i);
+            i++;
+            setTimeout(typeWriter, speed);
+        }
+    }
+
+    // Start typing on page load
+    window.onload = typeWriter;
+</script>
+
+</body>
+</html>

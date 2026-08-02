@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Xstar - Explore the Universe</title>
+
+    <style>
+        :root {
+            --bg: #030712;
+            --card-bg: rgba(15, 23, 42, 0.65);
+            --card-border: rgba(255, 255, 255, 0.08);
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --accent: #38bdf8;
+            --accent-gold: #facc15;
+            --accent-purple: #a855f7;
+            --glow: rgba(56, 189, 248, 0.15);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            background-color: var(--bg);
+            background-image: 
+                linear-gradient(rgba(11, 13, 23, 0.75), rgba(11, 13, 23, 0.85)),
+                url("https://images.unsplash.com/photo-1462331940025-496dfbfc7564?auto=format&fit=crop&w=1920&q=80");
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            color: var(--text-main);
+            line-height: 1.6;
+        }
+
+        /* Navigation */
+        header {
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 18px 8%;
+            background: rgba(3, 7, 18, 0.85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--card-border);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 800;
+            letter-spacing: 1.5px;
+        }
+
+        .logo span {
+            color: var(--accent-gold);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 24px;
+        }
+
+        nav a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            letter-spacing: 0.5px;
+            transition: color 0.2s ease;
+        }
+
+        nav a:hover {
+            color: yellow;
+        }
+
+        /* Main Container */
+        main {
+            flex: 1;
+            max-width: 1050px;
+            width: 100%;
+            margin: 0 auto;
+            padding: 40px 20px 60px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .hero-title {
+            font-size: 48px;
+            font-weight: 800;
+            letter-spacing: -1px;
+            text-align: center;
+            margin-bottom: 12px;
+        }
+
+        .hero-desc {
+            color: var(--text-muted);
+            font-size: 17px;
+            text-align: center;
+            max-width: 620px;
+            margin-bottom: 30px;
+        }
+
+        /* Orbit Visualization */
+        .solar-system {
+            position: relative;
+            width: 300px;
+            height: 300px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 35px;
+        }
+
+        .sun {
+            position: absolute;
+            width: 76px;
+            height: 76px;
+            border-radius: 50%;
+            background: radial-gradient(circle at 30% 30%, #ffffff 0%, #fde047 30%, #ea580c 100%);
+            box-shadow: 0 0 45px rgba(234, 88, 12, 0.4);
+            z-index: 2;
+        }
+
+        .orbit {
+            position: absolute;
+            width: 270px;
+            height: 270px;
+            border: 1px dashed rgba(255, 255, 255, 0.15);
+            border-radius: 50%;
+            animation: spin 18s linear infinite;
+        }
+
+        .planet {
+            position: absolute;
+            top: -12px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background: var(--accent);
+            box-shadow: 0 0 15px var(--accent);
+        }
+
+        @keyframes spin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        /* Section Headlines */
+        .section-label {
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--accent);
+            margin-bottom: 8px;
+            text-align: center;
+        }
+
+        .section-title {
+            font-size: 24px;
+            font-weight: 700;
+            color: #ffffff;
+            margin-bottom: 24px;
+            text-align: center;
+        }
+
+        /* Info Grid Section */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            width: 100%;
+            margin-bottom: 45px;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            backdrop-filter: blur(10px);
+            padding: 24px;
+            border-radius: 12px;
+            transition: border-color 0.2s ease, transform 0.2s ease;
+        }
+
+        .card:hover {
+            border-color: rgba(56, 189, 248, 0.3);
+            transform: translateY(-2px);
+        }
+
+        .card h2 {
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--accent);
+            margin-bottom: 8px;
+        }
+
+        .card p {
+            font-size: 14px;
+            color: var(--text-muted);
+            line-height: 1.5;
+        }
+
+        /* NEW CONTENT: Deep Space Highlights */
+        .destinations-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            width: 100%;
+            margin-bottom: 40px;
+        }
+
+        .destination-card {
+            background: rgba(10, 15, 30, 0.8);
+            border: 1px solid var(--card-border);
+            border-radius: 12px;
+            padding: 20px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .destination-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 3px;
+            height: 100%;
+            background: var(--accent-purple);
+        }
+
+        .destination-card h3 {
+            font-size: 15px;
+            color: #ffffff;
+            margin-bottom: 4px;
+        }
+
+        .destination-card .tag {
+            font-size: 11px;
+            font-weight: 600;
+            color: var(--accent-gold);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 8px;
+            display: inline-block;
+        }
+
+        .destination-card p {
+            font-size: 13px;
+            color: var(--text-muted);
+        }
+
+        /* NEW CONTENT: Telemetry Metrics Strip */
+        .metrics-strip {
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            width: 100%;
+            background: rgba(15, 23, 42, 0.4);
+            border: 1px solid var(--card-border);
+            border-radius: 12px;
+            padding: 18px 10px;
+            margin-bottom: 35px;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .metric-item {
+            text-align: center;
+        }
+
+        .metric-value {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--accent);
+        }
+
+        .metric-label {
+            font-size: 12px;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        /* CSS-ONLY TYPING ANIMATION */
+        .typing-wrapper {
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .typing-text {
+            display: inline-block;
+            font-size: 18px;
+            font-weight: 600;
+            color: var(--accent-gold);
+            font-family: monospace;
+            white-space: nowrap;
+            overflow: hidden;
+            border-right: 2px solid var(--accent);
+            width: 0;
+            animation: 
+                type 3.5s steps(32, end) forwards,
+                blink 0.75s infinite;
+        }
+
+        @keyframes type {
+            0% { width: 0; }
+            100% { width: 33ch; }
+        }
+
+        @keyframes blink {
+            0%, 100% { border-color: var(--accent); }
+            50% { border-color: transparent; }
+        }
+
+        /* Call To Action Button */
+        .cta-btn {
+            display: inline-block;
+            padding: 14px 36px;
+            font-size: 14px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            color: #030712;
+            background: var(--accent);
+            border: none;
+            border-radius: 8px;
+            text-decoration: none;
+            cursor: pointer;
+            box-shadow: 0 4px 20px var(--glow);
+            transition: background 0.2s ease, transform 0.2s ease;
+        }
+
+        .cta-btn:hover {
+            background: #7dd3fc;
+            transform: translateY(-2px);
+        }
+
+        .cta-btn:active {
+            transform: translateY(0);
+        }
+
+        footer {
+            margin-top: auto;
+            text-align: center;
+            padding: 20px;
+            font-size: 13px;
+            color: var(--text-muted);
+            border-top: 1px solid var(--card-border);
+            background: rgba(3, 7, 18, 0.9);
+        }
+
+        @media (max-width: 640px) {
+            .hero-title { font-size: 32px; }
+            .solar-system { width: 220px; height: 220px; }
+            .orbit { width: 190px; height: 190px; }
+            .typing-text { font-size: 14px; }
+            .metrics-strip { flex-direction: column; gap: 12px; }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="logo">X<span>star</span></div>
+    <nav>
+        <ul>
+            <li><a href="new.html">Home</a></li>
+            <li><a href="jantarmantar.html">About</a></li>
+        </ul>
+    </nav>
+</header>
+
+<main>
+    <h1 class="hero-title">Explore the Universe</h1>
+    <p class="hero-desc">Interactive orbital mapping, exoplanetary cataloging, and real-time astronomical telemetry.</p>
+
+    <!-- Solar Orbit Visualization -->
+    <div class="solar-system">
+        <div class="sun"></div>
+        <div class="orbit">
+            <div class="planet"></div>
+        </div>
+    </div>
+
+    <!-- Core Features Grid -->
+    <div class="section-label">Capabilities</div>
+    <div class="section-title">Deep Space Technologies</div>
+    <section class="grid">
+        <article class="card">
+            <h2>Orbital Dynamics</h2>
+            <p>Simulate complex gravitational interactions, planetary resonance, and orbital trajectories across multi-star systems.</p>
+        </article>
+        <article class="card">
+            <h2>Stellar Telemetry</h2>
+            <p>Access high-frequency observational feeds captured directly from orbiting infrared and optical space telescopes.</p>
+        </article>
+        <article class="card">
+            <h2>Exoplanet Archive</h2>
+            <p>Browse detailed atmospheric compositions, orbital periods, and habitability indices for over 5,000 cataloged worlds.</p>
+        </article>
+    </section>
+
+    <!-- Featured Cosmological Targets Section -->
+    <div class="section-label">Catalog</div>
+    <div class="section-title">Featured Celestial Destinations</div>
+    <section class="destinations-grid">
+        <div class="destination-card">
+            <span class="tag">Exoplanet</span>
+            <h3>Kepler-186f</h3>
+            <p>Located 580 light-years away in the constellation Cygnus, this earth-sized world orbits within its star's habitable zone.</p>
+        </div>
+        <div class="destination-card">
+            <span class="tag">Stellar Nursery</span>
+            <h3>Pillars of Creation</h3>
+            <p>Active star-forming region inside the Eagle Nebula, consisting of massive columns of interstellar gas and dust.</p>
+        </div>
+        <div class="destination-card">
+            <span class="tag">Supermassive Black Hole</span>
+            <h3>Sagittarius A*</h3>
+            <p>The gravitational anchor of the Milky Way galaxy, holding a mass equivalent to 4 million solar suns.</p>
+        </div>
+    </section>
+
+    <!-- Astronomy Metrics Bar -->
+    <div class="metrics-strip">
+        <div class="metric-item">
+            <div class="metric-value">5,500+</div>
+            <div class="metric-label">Confirmed Exoplanets</div>
+        </div>
+        <div class="metric-item">
+            <div class="metric-value">100 Billion</div>
+            <div class="metric-label">Galaxies Cataloged</div>
+        </div>
+        <div class="metric-item">
+            <div class="metric-value">13.8 Gyr</div>
+            <div class="metric-label">Universe Age</div>
+        </div>
+    </div>
+
+    <!-- Pure CSS Typing Line -->
+    <div class="typing-wrapper">
+        <span class="typing-text">Ready to launch your expedition?</span>
+    </div>
+
+    <!-- Action Button -->
+    <a href="rem1.html"><button class="cta-btn">Solar System</button></a>
+</main>
+
+<footer>
+    <p>&copy; 2026 Xstar Deep Space Observatory. All rights reserved.</p>
+</footer>
+
+</body>
+</html>
